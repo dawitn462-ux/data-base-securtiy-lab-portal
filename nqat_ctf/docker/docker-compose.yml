@@ -1,0 +1,41 @@
+services:
+  nqat_portal:
+    build:
+      context: ../..
+      dockerfile: nqat_ctf/docker/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - nqat_db
+    environment:
+      NQAT_DB_HOST: nqat_db
+    networks:
+      - nqat_isolated
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+  nqat_db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NQAT_MYSQL_ROOT_PASSWORD:-nqat_local_dev_only}
+      MYSQL_DATABASE: university_security
+    volumes:
+      - nqat_db_data:/var/lib/mysql
+    networks:
+      - nqat_isolated
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+
+networks:
+  nqat_isolated:
+    driver: bridge
+
+volumes:
+  nqat_db_data:

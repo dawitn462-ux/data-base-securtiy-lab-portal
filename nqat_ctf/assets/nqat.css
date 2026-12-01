@@ -1,0 +1,187 @@
+/* NQAT-CTF Database Security Labs — Black & Gold Premium Theme */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --nq-bg: #080808;
+    --nq-panel: #111111;
+    --nq-panel2: #161616;
+    --nq-gold: #D4AF37;
+    --nq-gold2: #F5D76E;
+    --nq-gold-dim: rgba(212,175,55,.15);
+    --nq-gold-line: rgba(212,175,55,.22);
+    --nq-text: #e8e6e3;
+    --nq-muted: #8a8a8a;
+    --nq-green: #4ade80;
+    --nq-red: #ef4444;
+    --nq-terminal: #0d1117;
+    --nq-mono: 'JetBrains Mono', 'Consolas', monospace;
+    --nq-sans: 'Inter', 'DM Sans', sans-serif;
+}
+
+/* ── Page Layout ───────────────────────────────────────────── */
+.nqat-page { background: var(--nq-bg); min-height: 100vh; padding: 0; color: var(--nq-text); }
+.nqat-page .topbar { background: #080808; border-bottom-color: var(--nq-gold-line); }
+.nqat-page .footer { background: #080808; border-top-color: var(--nq-gold-line); }
+.nqat-page .gold { color: var(--nq-gold); }
+.nqat-container { max-width: 1200px; margin: 0 auto; padding: 50px 5% 80px; }
+.nqat-section-label { font: 700 11px var(--nq-mono); letter-spacing: 2.2px; color: var(--nq-gold); text-transform: uppercase; margin: 32px 0 14px; display: flex; align-items: center; gap: 10px; }
+.nqat-section-label::after { content: ''; flex: 1; height: 1px; background: var(--nq-gold-line); }
+.nqat-quick-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: #10141a; border-bottom: 1px solid #21262d; }
+.nqat-quick-btn { padding: 6px 11px; background: #161b22; border: 1px solid var(--nq-gold-line); color: var(--nq-gold2); font: 500 11px var(--nq-mono); cursor: pointer; transition: .2s; }
+.nqat-quick-btn:hover { background: var(--nq-gold); color: #080808; }
+.nqat-btn-secondary-inline { background: #1f242d !important; color: var(--nq-gold2) !important; border-left: 1px solid #21262d !important; }
+.nqat-btn-secondary-inline:hover { background: #2a303c !important; }
+.nqat-admin-solution { border: 1px solid var(--nq-gold); background: linear-gradient(145deg, #15130c, #111111); padding: 22px; }
+.nqat-admin-solution pre { background: #080808; border: 1px solid var(--nq-gold-line); padding: 12px; color: var(--nq-gold2); font: 12px/1.6 var(--nq-mono); white-space: pre-wrap; word-break: break-word; margin: 10px 0 0; }
+.nqat-env-meta { font: 11px/1.6 var(--nq-mono); color: var(--nq-muted); margin-top: 8px; }
+.nqat-env-meta strong { color: var(--nq-gold2); }
+
+/* ── Header ────────────────────────────────────────────────── */
+.nqat-header { margin-bottom: 45px; }
+.nqat-breadcrumb { font: 500 11px var(--nq-mono); letter-spacing: 2.4px; color: var(--nq-gold); text-transform: uppercase; margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
+.nqat-breadcrumb a { color: var(--nq-muted); transition: color .2s; }
+.nqat-breadcrumb a:hover { color: var(--nq-gold2); }
+.nqat-breadcrumb .sep { color: var(--nq-muted); }
+.nqat-title { font: 800 clamp(36px,4.5vw,56px)/1.08 var(--nq-sans); color: #fff; letter-spacing: -1.5px; margin: 0 0 14px; }
+.nqat-title .gold { color: var(--nq-gold); }
+.nqat-subtitle { font: 400 15px/1.75 var(--nq-sans); color: var(--nq-muted); max-width: 650px; }
+
+/* ── Stats Row ─────────────────────────────────────────────── */
+.nqat-stats { display: flex; gap: 20px; margin: 30px 0 40px; flex-wrap: wrap; }
+.nqat-stat { padding: 18px 24px; border: 1px solid var(--nq-gold-line); background: var(--nq-panel); min-width: 160px; }
+.nqat-stat-label { font: 600 10px var(--nq-mono); letter-spacing: 2px; color: var(--nq-gold); text-transform: uppercase; }
+.nqat-stat-value { font: 700 28px var(--nq-sans); color: var(--nq-gold2); margin-top: 6px; }
+.nqat-stat-note { font-size: 11px; color: var(--nq-muted); margin-top: 4px; }
+
+/* ── Lab Card Grid ─────────────────────────────────────────── */
+.nqat-lab-grid { display: grid; gap: 18px; margin-top: 10px; }
+.nqat-lab-card { display: grid; grid-template-columns: 100px 1fr auto; gap: 24px; padding: 28px 30px; border: 1px solid var(--nq-gold-line); background: linear-gradient(135deg, var(--nq-panel) 0%, var(--nq-bg) 100%); transition: all .3s ease; cursor: pointer; text-decoration: none; color: inherit; align-items: center; }
+.nqat-lab-card:hover { border-color: var(--nq-gold); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(212,175,55,.08); }
+.nqat-lab-card.solved { border-left: 3px solid var(--nq-gold); }
+.nqat-lab-card.locked { opacity: .5; cursor: not-allowed; }
+
+.nqat-lab-num { font: 700 36px var(--nq-mono); color: var(--nq-gold); line-height: 1; }
+.nqat-lab-info h3 { font: 700 20px var(--nq-sans); color: #fff; margin: 0 0 4px; }
+.nqat-lab-info .topic { font: 500 12px var(--nq-mono); color: var(--nq-gold); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.nqat-lab-info p { font-size: 13px; color: var(--nq-muted); line-height: 1.6; margin: 0; }
+.nqat-lab-meta { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; min-width: 120px; }
+
+/* ── Badges ────────────────────────────────────────────────── */
+.nqat-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; font: 600 11px var(--nq-mono); letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--nq-gold-line); background: var(--nq-bg); }
+.nqat-badge-easy { color: var(--nq-green); border-color: rgba(74,222,128,.3); }
+.nqat-badge-medium { color: var(--nq-gold2); border-color: var(--nq-gold-line); }
+.nqat-badge-hard { color: #f97316; border-color: rgba(249,115,22,.3); }
+.nqat-badge-insane { color: var(--nq-red); border-color: rgba(239,68,68,.3); }
+.nqat-badge-points { color: var(--nq-gold2); border-color: var(--nq-gold); background: var(--nq-gold-dim); }
+.nqat-badge-solved { color: var(--nq-green); border-color: rgba(74,222,128,.4); background: rgba(74,222,128,.08); }
+.nqat-badge-locked { color: var(--nq-muted); border-color: #333; }
+
+/* ── Lab Detail Page ───────────────────────────────────────── */
+.nqat-lab-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; margin-top: 30px; }
+.nqat-lab-main { display: flex; flex-direction: column; gap: 20px; }
+
+.nqat-panel { border: 1px solid var(--nq-gold-line); background: var(--nq-panel); padding: 28px; }
+.nqat-panel-header { font: 600 11px var(--nq-mono); letter-spacing: 2.2px; color: var(--nq-gold); text-transform: uppercase; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+.nqat-panel h3 { font: 700 22px var(--nq-sans); color: #fff; margin: 0 0 14px; }
+.nqat-panel p, .nqat-panel li { font-size: 14px; line-height: 1.8; color: var(--nq-muted); }
+.nqat-panel ul { padding-left: 18px; margin: 10px 0 0; }
+.nqat-panel ul li { margin-bottom: 6px; }
+.nqat-panel ul li::marker { color: var(--nq-gold); }
+
+/* ── Terminal ──────────────────────────────────────────────── */
+.nqat-terminal { background: var(--nq-terminal); border: 1px solid #21262d; padding: 0; font-family: var(--nq-mono); overflow: hidden; }
+.nqat-terminal-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #161b22; border-bottom: 1px solid #21262d; }
+.nqat-terminal-bar .dots { display: flex; gap: 6px; }
+.nqat-terminal-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+.nqat-terminal-bar .dot-r { background: #ff5f57; }
+.nqat-terminal-bar .dot-y { background: #febc2e; }
+.nqat-terminal-bar .dot-g { background: #28c840; }
+.nqat-terminal-bar .title { font: 500 11px var(--nq-mono); color: #8b949e; letter-spacing: 1px; }
+.nqat-terminal-body { padding: 18px; min-height: 180px; max-height: 400px; overflow-y: auto; font-size: 13px; line-height: 1.7; color: #c9d1d9; }
+.nqat-terminal-body .prompt { color: var(--nq-gold); }
+.nqat-terminal-body .success { color: var(--nq-green); }
+.nqat-terminal-body .error { color: var(--nq-red); }
+.nqat-terminal-body .info { color: #58a6ff; }
+.nqat-terminal-body table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.nqat-terminal-body th { text-align: left; color: var(--nq-gold); font-weight: 600; padding: 4px 10px 4px 0; border-bottom: 1px solid #21262d; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.nqat-terminal-body td { padding: 4px 10px 4px 0; color: #c9d1d9; font-size: 12px; border-bottom: 1px solid #161b22; }
+
+.nqat-input-row { display: flex; gap: 0; border-top: 1px solid #21262d; }
+.nqat-input-row input, .nqat-input-row select { flex: 1; padding: 12px 16px; background: #0d1117; border: none; color: #c9d1d9; font: 13px var(--nq-mono); outline: none; }
+.nqat-input-row input:focus { background: #161b22; }
+.nqat-input-row button { padding: 12px 20px; background: var(--nq-gold); color: #080808; font: 600 12px var(--nq-mono); border: none; cursor: pointer; letter-spacing: 1px; transition: .2s; white-space: nowrap; }
+.nqat-input-row button:hover { background: var(--nq-gold2); }
+
+/* ── Sidebar Controls ──────────────────────────────────────── */
+.nqat-sidebar { display: flex; flex-direction: column; gap: 18px; }
+.nqat-btn { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 14px 20px; font: 700 13px var(--nq-sans); letter-spacing: .5px; border: none; cursor: pointer; transition: all .25s; width: 100%; text-transform: uppercase; }
+.nqat-btn-gold { background: var(--nq-gold); color: #080808; }
+.nqat-btn-gold:hover { background: var(--nq-gold2); transform: translateY(-2px); }
+.nqat-btn-outline { background: transparent; border: 1px solid var(--nq-gold-line); color: var(--nq-text); }
+.nqat-btn-outline:hover { border-color: var(--nq-gold); color: var(--nq-gold); }
+.nqat-btn-danger { background: transparent; border: 1px solid rgba(239,68,68,.3); color: var(--nq-red); }
+.nqat-btn-danger:hover { background: rgba(239,68,68,.1); border-color: var(--nq-red); }
+.nqat-btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+/* Flag submission */
+.nqat-flag-form { display: flex; flex-direction: column; gap: 10px; }
+.nqat-flag-input { width: 100%; padding: 14px 16px; background: var(--nq-bg); border: 1px solid var(--nq-gold-line); color: var(--nq-gold2); font: 600 14px var(--nq-mono); outline: none; transition: .2s; }
+.nqat-flag-input::placeholder { color: #555; }
+.nqat-flag-input:focus { border-color: var(--nq-gold); box-shadow: 0 0 0 3px rgba(212,175,55,.1); }
+
+/* Status indicator */
+.nqat-status { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border: 1px solid var(--nq-gold-line); background: var(--nq-panel); font: 500 12px var(--nq-mono); }
+.nqat-status-dot { width: 8px; height: 8px; border-radius: 50%; }
+.nqat-status-dot.running { background: var(--nq-green); box-shadow: 0 0 8px rgba(74,222,128,.5); animation: pulse 2s infinite; }
+.nqat-status-dot.stopped { background: var(--nq-muted); }
+.nqat-status-dot.solved { background: var(--nq-gold); box-shadow: 0 0 8px rgba(212,175,55,.5); }
+
+/* ── Hints ─────────────────────────────────────────────────── */
+.nqat-hints { border: 1px solid var(--nq-gold-line); background: var(--nq-panel); }
+.nqat-hints summary { padding: 14px 18px; font: 600 12px var(--nq-mono); letter-spacing: 1.5px; color: var(--nq-gold); cursor: pointer; text-transform: uppercase; list-style: none; display: flex; align-items: center; gap: 8px; }
+.nqat-hints summary::before { content: '▸'; transition: transform .2s; }
+.nqat-hints[open] summary::before { transform: rotate(90deg); }
+.nqat-hints .hint-list { padding: 0 18px 18px; }
+.nqat-hints .hint-item { padding: 10px 14px; margin-top: 8px; background: var(--nq-bg); border-left: 2px solid var(--nq-gold); font-size: 13px; color: var(--nq-muted); line-height: 1.6; }
+
+/* ── Success Overlay ───────────────────────────────────────── */
+.nqat-solved-overlay { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.85); backdrop-filter: blur(8px); }
+.nqat-solved-overlay.show { display: flex; animation: fadeIn .4s ease; }
+.nqat-solved-card { background: var(--nq-panel); border: 2px solid var(--nq-gold); padding: 50px 60px; text-align: center; max-width: 480px; animation: solvedRise .6s ease both; position: relative; overflow: hidden; }
+.nqat-solved-card::before { content: ''; position: absolute; top: -2px; left: -2px; right: -2px; height: 3px; background: linear-gradient(90deg, transparent, var(--nq-gold), var(--nq-gold2), var(--nq-gold), transparent); }
+.nqat-solved-icon { font-size: 48px; margin-bottom: 16px; animation: solvedPulse 1.5s ease infinite; }
+.nqat-solved-label { font: 800 11px var(--nq-mono); letter-spacing: 4px; color: var(--nq-gold); text-transform: uppercase; margin-bottom: 10px; }
+.nqat-solved-title { font: 700 28px var(--nq-sans); color: #fff; margin: 0 0 8px; }
+.nqat-solved-points { font: 700 42px var(--nq-mono); color: var(--nq-gold2); margin: 16px 0; }
+.nqat-solved-points small { font-size: 16px; color: var(--nq-muted); }
+.nqat-solved-time { font: 400 13px var(--nq-mono); color: var(--nq-muted); }
+.nqat-solved-close { margin-top: 24px; }
+
+/* ── Leaderboard ───────────────────────────────────────────── */
+.nqat-lb-table { width: 100%; border-collapse: collapse; }
+.nqat-lb-table th { font: 600 10px var(--nq-mono); letter-spacing: 1.5px; color: var(--nq-gold); text-transform: uppercase; padding: 12px 10px; border-bottom: 1px solid var(--nq-gold-line); text-align: left; }
+.nqat-lb-table td { padding: 14px 10px; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px; color: var(--nq-text); }
+.nqat-lb-table tr:hover td { background: rgba(212,175,55,.03); }
+.nqat-lb-rank { font: 700 18px var(--nq-mono); color: var(--nq-gold); }
+.nqat-lb-name { font-weight: 600; }
+.nqat-lb-score { font: 700 16px var(--nq-mono); color: var(--nq-gold2); }
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes solvedRise { from { opacity: 0; transform: translateY(30px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes solvedPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .nqat-lab-layout { grid-template-columns: 1fr; }
+    .nqat-lab-card { grid-template-columns: 60px 1fr; }
+    .nqat-lab-meta { flex-direction: row; align-items: center; grid-column: 1 / -1; }
+    .nqat-solved-card { padding: 35px 25px; margin: 20px; }
+}
+@media (max-width: 600px) {
+    .nqat-container { padding: 30px 4% 60px; }
+    .nqat-lab-card { grid-template-columns: 1fr; padding: 20px; }
+    .nqat-lab-num { font-size: 24px; }
+    .nqat-stats { flex-direction: column; }
+}

@@ -1,0 +1,18 @@
+# Database Configuration (CRITICAL)
+config.php
+.env
+
+# Database dumps (contains flags and passwords)
+*.sql
+
+# Hash generators (contains secrets)
+makehash.php
+
+# CTF Folders (uncomment if you want to hide the challenge source)
+# Aurel_Gold_Black_SQLi_CTF/
+# Aurel_IDOR_Hard_CTF/
+# nqat_ctf/
+
+# System files
+Thumbs.db
+.DS_Store
